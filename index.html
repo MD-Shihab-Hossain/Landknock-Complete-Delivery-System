@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landknock - Complete Delivery Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/advanced.css">
+    <style>
+        /* CSS Variables for Theme */
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-gradient-1: #0f2027;
+            --bg-gradient-2: #203a43;
+            --bg-gradient-3: #2c5364;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255,255,255,0.7);
+            --card-bg: rgba(255,255,255,0.05);
+            --card-border: rgba(255,255,255,0.1);
+            --glass-bg: rgba(255,255,255,0.1);
+        }
+        
+        body.light-mode {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-gradient-1: #f1f5f9;
+            --bg-gradient-2: #e2e8f0;
+            --bg-gradient-3: #cbd5e1;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --card-bg: rgba(255,255,255,0.8);
+            --card-border: rgba(99, 102, 241, 0.2);
+            --glass-bg: rgba(255,255,255,0.7);
+        }
+        
+        body.light-mode {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        /* Advanced Background Animation */
+        .bg-animate {
+            background: linear-gradient(-45deg, var(--bg-gradient-1), var(--bg-gradient-2), var(--bg-gradient-3), var(--bg-gradient-1));
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Floating shapes */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: floatShape 20s infinite ease-in-out;
+        }
+        
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            top: -150px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            bottom: -100px;
+            left: -50px;
+            animation-delay: 5s;
+        }
+        
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            top: 50%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes floatShape {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30px, -30px) rotate(90deg); }
+            50% { transform: translate(0, -60px) rotate(180deg); }
+            75% { transform: translate(-30px, -30px) rotate(270deg); }
+        }
+        
+        /* 3D Card Effect */
+        .card-3d {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .card-3d-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .card-3d:hover .card-3d-inner {
+            transform: rotateY(10deg) rotateX(5deg);
+        }
+        
+        /* Neon glow effect */
+        .neon-glow {
+            box-shadow: 
+                0 0 5px rgba(99, 102, 241, 0.5),
+                0 0 20px rgba(99, 102, 241, 0.3),
+                0 0 40px rgba(99, 102, 241, 0.2);
+        }
+        
+        /* Status indicator pulse */
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        
+        .status-online {
+            background: #10b981;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse-green 2s infinite;
+        }
+        
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        
+        /* Counter animation */
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* Ripple effect for buttons */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ripple::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .ripple:active::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Progress ring */
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.35s;
+            transform-origin: 50% 50%;
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+        }
+        
+        .glass-strong {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+        }
+        
+        body.light-mode .glass,
+        body.light-mode .glass-strong {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+        
+        /* Glass card with border glow */
+        .glass-glow {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+        
+        .glass-glow::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.4), transparent, rgba(255,255,255,0.4));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+        
+        /* Typing effect */
+        .typing-effect::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        /* Scan line effect */
+        .scan-line {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .scan-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.8), transparent);
+            animation: scan 3s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(200px); }
+        }
+    </style>
+</head>
+<body class="bg-animate min-h-screen text-white overflow-x-hidden">
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+        <i class="fa-solid fa-sun" id="themeIcon"></i>
+    </button>
+    
+    <!-- Floating Background Shapes -->
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+
+    <!-- Header -->
+    <header class="glass border-b border-white/20 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-4 animate-fade-in-up">
+                    <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center neon-glow">
+                        <i class="fa-solid fa-truck-fast text-indigo-600 text-2xl animate-float"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold">Landknock</h1>
+                        <p class="text-white/70 text-sm flex items-center gap-2">
+                            <span class="status-dot status-online"></span>
+                            System Online
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <nav class="hidden md:flex items-center gap-1 bg-white/10 px-2 py-1 rounded-full">
+                        <a href="intro.html" class="px-4 py-2 rounded-full text-sm hover:bg-white/20 transition">Intro</a>
+                        <a href="features.html" class="px-4 py-2 rounded-full text-sm hover:bg-white/20 transition">Features</a>
+                        <a href="privacy.html" class="px-4 py-2 rounded-full text-sm hover:bg-white/20 transition">Privacy</a>
+                    </nav>
+                    <div class="hidden md:flex items-center gap-3 bg-white/20 px-4 py-2 rounded-full">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="admin-name">System Admin</span>
+                    </div>
+                    <a href="../index.html" class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg text-sm transition">
+                        <i class="fa-solid fa-sign-out-alt mr-1"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-12 relative z-10">
+        <!-- Hero Section -->
+        <div class="text-center mb-16">
+            <div class="inline-block mb-4 animate-fade-in-up">
+                <span class="glass px-4 py-2 rounded-full text-sm font-medium">
+                    <i class="fa-solid fa-sparkles mr-2 text-yellow-400"></i>
+                    v3.0 Advanced Edition
+                </span>
+            </div>
+            
+            <h2 class="text-5xl md:text-6xl font-bold mb-6 animate-fade-in-up delay-100">
+                Complete Delivery
+                <span class="block mt-2 gradient-text">Management Ecosystem</span>
+            </h2>
+            
+            <p class="text-xl text-white/80 max-w-2xl mx-auto mb-8 animate-fade-in-up delay-200">
+                Experience the next-generation logistics platform connecting 
+                <span class="text-yellow-300 font-semibold typing-effect">merchants, riders, and administrators</span> 
+                in real-time.
+            </p>
+            
+            <!-- Live Stats Banner -->
+            <div class="glass-glow rounded-2xl p-6 mb-8 max-w-3xl mx-auto animate-fade-in-up delay-300 scan-line">
+                <div class="grid grid-cols-4 gap-4 text-center">
+                    <div>
+                        <p class="text-3xl font-bold counter" id="hero-orders">0</p>
+                        <p class="text-xs text-white/60">Active Orders</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold counter text-green-400" id="hero-delivered">0</p>
+                        <p class="text-xs text-white/60">Delivered Today</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold counter text-blue-400" id="hero-riders">0</p>
+                        <p class="text-xs text-white/60">Active Riders</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold counter text-yellow-400" id="hero-revenue">৳0</p>
+                        <p class="text-xs text-white/60">Today's Revenue</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 animate-fade-in-up delay-400">
+                <button onclick="scrollToRoles()" class="ripple btn-gradient text-lg px-8 py-4">
+                    <i class="fa-solid fa-rocket mr-2"></i>
+                    Enter System
+                </button>
+                <button onclick="showDemo()" class="ripple btn-glass text-lg px-8 py-4">
+                    <i class="fa-solid fa-play mr-2"></i>
+                    Watch Demo
+                </button>
+            </div>
+        </div>
+
+        <!-- System Architecture Visualization -->
+        <div class="mb-16">
+            <h3 class="text-2xl font-bold text-center mb-8 animate-fade-in-up">
+                <i class="fa-solid fa-diagram-project mr-2 text-purple-400"></i>
+                System Architecture
+            </h3>
+            
+            <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <!-- Merchant -->
+                <div class="glass-glow rounded-2xl p-6 text-center card-3d hover-lift animate-fade-in-up delay-100">
+                    <div class="card-3d-inner">
+                        <div class="w-16 h-16 bg-blue-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 neon-glow">
+                            <i class="fa-solid fa-shop text-3xl text-blue-400"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">Merchant Portal</h4>
+                        <p class="text-sm text-white/60 mb-4">Create orders & track deliveries</p>
+                        <div class="flex justify-center gap-2">
+                            <span class="badge-3d bg-blue-500/20 text-blue-300">Create</span>
+                            <span class="badge-3d bg-blue-500/20 text-blue-300">Track</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database -->
+                <div class="glass-glow rounded-2xl p-6 text-center card-3d hover-lift animate-fade-in-up delay-200">
+                    <div class="card-3d-inner">
+                        <div class="w-16 h-16 bg-purple-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 neon-glow">
+                            <i class="fa-solid fa-database text-3xl text-purple-400"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">Unified Database</h4>
+                        <p class="text-sm text-white/60 mb-4">Real-time synchronization</p>
+                        <div class="flex justify-center">
+                            <span class="badge-3d bg-purple-500/20 text-purple-300">localStorage</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin -->
+                <div class="glass-glow rounded-2xl p-6 text-center card-3d hover-lift animate-fade-in-up delay-300">
+                    <div class="card-3d-inner">
+                        <div class="w-16 h-16 bg-red-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 neon-glow">
+                            <i class="fa-solid fa-user-shield text-3xl text-red-400"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">Admin Dashboard</h4>
+                        <p class="text-sm text-white/60 mb-4">Manage & assign orders</p>
+                        <div class="flex justify-center gap-2">
+                            <span class="badge-3d bg-red-500/20 text-red-300">Assign</span>
+                            <span class="badge-3d bg-red-500/20 text-red-300">Monitor</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Role Selection Cards - Professional Design -->
+        <div id="roles-section" class="mb-16">
+            <h3 class="text-3xl font-bold text-center mb-12">
+                <i class="fa-solid fa-fingerprint mr-3 text-cyan-400"></i>
+                Select Your Role
+            </h3>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-4">
+                <!-- Admin Card -->
+                <div class="role-card group" data-role="admin">
+                    <div class="role-card-inner">
+                        <div class="role-icon-wrapper admin">
+                            <div class="role-icon-bg"></div>
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <div class="role-content">
+                            <h4 class="role-title">Administrator</h4>
+                            <p class="role-desc">Full system control with comprehensive analytics and user management capabilities</p>
+                            
+                            <div class="role-features">
+                                <div class="feature-item">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                    <span>System Analytics</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fa-solid fa-users-gear"></i>
+                                    <span>Rider Assignment</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fa-solid fa-clipboard-check"></i>
+                                    <span>Order Monitoring</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    <span>Security Control</span>
+                                </div>
+                            </div>
+                            
+                            <a href="admin/index.html" class="role-btn admin">
+                                <span>Enter as Admin</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Merchant Card -->
+                <div class="role-card group" data-role="merchant">
+                    <div class="role-card-inner">
+                        <div class="role-icon-wrapper merchant">
+                            <div class="role-icon-bg"></div>
+                            <i class="fa-solid fa-shop"></i>
+                        </div>
+                        <div class="role-content">
+                            <h4 class="role-title">Merchant</h4>
+                            <p class="role-desc">Create orders and track your deliveries in real-time with ease</p>
+                            
+                            <div class="role-features">
+                                <div class="feature-item">
+                                    <i class="fa-solid fa-plus-circle"></i>
+                                    <span>Create Orders</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                    <span>Track Status</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fa-solid fa-wallet"></i>
+                                    <span>View Earnings</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fa-solid fa-file-invoice"></i>
+                                    <span>Order History</span>
+                                </div>
+                            </div>
+                            
+                            <a href="merchant/index.html" class="role-btn merchant">
+                                <span>Enter as Merchant</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rider Card -->
+                <div class="role-card group" data-role="rider">
+                    <div class="role-card-inner">
+                        <div class="role-icon-wrapper rider">
+                            <div class="role-icon-bg"></div>
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </div>
+                        <div class="role-content">
+                            <h4 class="role-title">Delivery Rider</h4>
+                            <p class="role-desc">Accept orders and manage deliveries efficiently on mobile</p>
+                            
+                            <div class="role-features">
+                                <div class="feature-item">
+                                    <i class="fa-solid fa-hand-holding"></i>
+                                    <span>Accept Orders</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fa-solid fa-rotate"></i>
+                                    <span>Update Status</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fa-solid fa-coins"></i>
+                                    <span>Track Earnings</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fa-solid fa-location-arrow"></i>
+                                    <span>GPS Navigation</span>
+                                </div>
+                            </div>
+                            
+                            <a href="rider/index.html" class="role-btn rider">
+                                <span>Enter as Rider</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <style>
+            /* Professional Role Cards */
+            .role-card {
+                position: relative;
+                border-radius: 24px;
+                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+            
+            .role-card[data-role="admin"] {
+                --role-color: #8b5cf6;
+                --role-gradient: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+            }
+            
+            .role-card[data-role="merchant"] {
+                --role-color: #3b82f6;
+                --role-gradient: linear-gradient(135deg, #3b82f6, #06b6d4);
+            }
+            
+            .role-card[data-role="rider"] {
+                --role-color: #10b981;
+                --role-gradient: linear-gradient(135deg, #10b981, #22d3ee);
+            }
+            
+            .role-card-inner {
+                background: var(--card-bg);
+                border: 1px solid var(--card-border);
+                border-radius: 24px;
+                padding: 2rem;
+                position: relative;
+                overflow: hidden;
+                transition: all 0.4s ease;
+                backdrop-filter: blur(10px);
+            }
+            
+            body.light-mode .role-card-inner {
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            }
+            
+            .role-card:hover {
+                transform: translateY(-10px);
+            }
+            
+            .role-card:hover .role-card-inner {
+                border-color: var(--role-color);
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15),
+                            0 0 40px rgba(0, 0, 0, 0.1),
+                            inset 0 0 0 1px var(--role-color);
+            }
+            
+            body.light-mode .role-card:hover .role-card-inner {
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1),
+                            0 0 0 2px var(--role-color);
+            }
+            
+            /* Glowing border effect */
+            .role-card::before {
+                content: '';
+                position: absolute;
+                inset: -2px;
+                background: var(--role-gradient);
+                border-radius: 26px;
+                z-index: -1;
+                opacity: 0;
+                transition: opacity 0.4s ease;
+                filter: blur(10px);
+            }
+            
+            .role-card:hover::before {
+                opacity: 0.5;
+            }
+            
+            /* Icon Wrapper */
+            .role-icon-wrapper {
+                position: relative;
+                width: 100px;
+                height: 100px;
+                margin: 0 auto 1.5rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .role-icon-bg {
+                position: absolute;
+                inset: 0;
+                border-radius: 24px;
+                background: var(--role-gradient);
+                opacity: 0.2;
+                transition: all 0.4s ease;
+            }
+            
+            .role-card:hover .role-icon-bg {
+                opacity: 0.3;
+                transform: scale(1.1);
+            }
+            
+            .role-icon-wrapper i {
+                font-size: 3rem;
+                color: var(--role-color);
+                position: relative;
+                z-index: 1;
+                transition: all 0.4s ease;
+            }
+            
+            .role-card:hover .role-icon-wrapper i {
+                transform: scale(1.1);
+            }
+            
+            /* Content */
+            .role-content {
+                text-align: center;
+            }
+            
+            .role-title {
+                font-size: 1.5rem;
+                font-weight: 700;
+                margin-bottom: 0.75rem;
+                color: var(--text-primary);
+            }
+            
+            .role-desc {
+                font-size: 0.95rem;
+                color: var(--text-secondary);
+                margin-bottom: 1.5rem;
+                line-height: 1.6;
+            }
+            
+            /* Features List */
+            .role-features {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+                margin-bottom: 1.5rem;
+                text-align: left;
+            }
+            
+            .feature-item {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.85rem;
+                color: var(--text-secondary);
+                transition: all 0.3s ease;
+            }
+            
+            .feature-item i {
+                font-size: 0.8rem;
+                color: var(--role-color);
+                transition: all 0.3s ease;
+            }
+            
+            .role-card:hover .feature-item {
+                color: var(--text-primary);
+            }
+            
+            /* Button */
+            .role-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                width: 100%;
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: all 0.3s ease;
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .role-btn.admin {
+                background: linear-gradient(135deg, #6366f1, #8b5cf6);
+                color: white;
+            }
+            
+            .role-btn.merchant {
+                background: linear-gradient(135deg, #3b82f6, #06b6d4);
+                color: white;
+            }
+            
+            .role-btn.rider {
+                background: linear-gradient(135deg, #10b981, #22d3ee);
+                color: white;
+            }
+            
+            .role-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            }
+            
+            .role-btn i {
+                transition: transform 0.3s ease;
+            }
+            
+            .role-btn:hover i {
+                transform: translateX(4px);
+            }
+            
+            @media (max-width: 768px) {
+                .role-features {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+
+        <!-- Features Grid -->
+        <div class="mb-16">
+            <h3 class="text-2xl font-bold text-center mb-8">
+                <i class="fa-solid fa-bolt mr-2 text-yellow-400"></i>
+                Advanced Features
+            </h3>
+            
+            <div class="grid md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+                <div class="glass p-6 rounded-xl text-center hover-lift">
+                    <i class="fa-solid fa-bolt text-4xl text-yellow-400 mb-3"></i>
+                    <h5 class="font-semibold mb-1">Real-time Sync</h5>
+                    <p class="text-xs text-white/60">Instant data updates</p>
+                </div>
+                <div class="glass p-6 rounded-xl text-center hover-lift">
+                    <i class="fa-solid fa-mobile-screen text-4xl text-blue-400 mb-3"></i>
+                    <h5 class="font-semibold mb-1">Mobile First</h5>
+                    <p class="text-xs text-white/60">Optimized for phones</p>
+                </div>
+                <div class="glass p-6 rounded-xl text-center hover-lift">
+                    <i class="fa-solid fa-shield-halved text-4xl text-green-400 mb-3"></i>
+                    <h5 class="font-semibold mb-1">Secure</h5>
+                    <p class="text-xs text-white/60">Role-based access</p>
+                </div>
+                <div class="glass p-6 rounded-xl text-center hover-lift">
+                    <i class="fa-solid fa-chart-line text-4xl text-purple-400 mb-3"></i>
+                    <h5 class="font-semibold mb-1">Analytics</h5>
+                    <p class="text-xs text-white/60">Live dashboards</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-center md:text-left">
+                    <p class="font-semibold">Landknock Complete Delivery System</p>
+                    <p class="text-sm text-white/60">Version 3.0 Advanced Edition</p>
+                </div>
+                <div class="flex gap-4">
+                    <a href="help.html" class="glass p-3 rounded-full hover-lift" title="Help Center">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </a>
+                    <a href="contact.html" class="glass p-3 rounded-full hover-lift" title="Contact Us">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                    <a href="privacy.html" class="glass p-3 rounded-full hover-lift" title="Privacy Policy">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </a>
+                </div>
+                <div class="text-center md:text-right">
+                    <div class="flex gap-4 text-sm mb-2">
+                        <a href="privacy.html" class="text-white/60 hover:text-white transition">Privacy</a>
+                        <a href="terms.html" class="text-white/60 hover:text-white transition">Terms</a>
+                        <a href="help.html" class="text-white/60 hover:text-white transition">Help</a>
+                        <a href="contact.html" class="text-white/60 hover:text-white transition">Contact</a>
+                    </div>
+                    <p class="text-sm text-white/60">
+                        © 2026 Landknock Ltd. | Built by Md. Shihab Hossain
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Demo Modal -->
+    <div id="demo-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
+        <div class="glass-strong rounded-2xl max-w-2xl w-full p-8 relative">
+            <button onclick="closeDemo()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+            </button>
+            <h3 class="text-2xl font-bold mb-4">System Demo</h3>
+            <div class="aspect-video bg-gray-900 rounded-xl flex items-center justify-center mb-4">
+                <div class="text-center text-white">
+                    <i class="fa-solid fa-play-circle text-6xl mb-4 text-indigo-500"></i>
+                    <p>Demo video coming soon</p>
+                </div>
+            </div>
+            <p class="text-gray-600">
+                Watch how merchants create orders, administrators assign riders, and delivery partners update status in real-time.
+            </p>
+        </div>
+    </div>
+
+    <script src="shared/db.js"></script>
+    <script>
+        // Live clock
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-clock').textContent = now.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Animate counters
+        function animateCounter(element, target, prefix = '') {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = prefix + Math.floor(current);
+            }, 30);
+        }
+
+        // Load stats
+        function loadHeroStats() {
+            const stats = LandknockDB.getStats();
+            const users = LandknockDB.getUsers();
+            
+            animateCounter(document.getElementById('hero-orders'), stats.total);
+            animateCounter(document.getElementById('hero-delivered'), stats.todayDelivered);
+            animateCounter(document.getElementById('hero-riders'), users.filter(u => u.role === 'rider').length);
+            animateCounter(document.getElementById('hero-revenue'), stats.totalRevenue, '৳');
+        }
+
+        // Scroll to roles
+        function scrollToRoles() {
+            document.getElementById('roles-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Show/hide demo
+        function showDemo() {
+            document.getElementById('demo-modal').classList.remove('hidden');
+            document.getElementById('demo-modal').classList.add('flex');
+        }
+
+        function closeDemo() {
+            document.getElementById('demo-modal').classList.add('hidden');
+            document.getElementById('demo-modal').classList.remove('flex');
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadHeroStats();
+            
+            // Add intersection observer for scroll animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.animate-fade-in-up').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+    
+    <!-- Theme Toggle JavaScript -->
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const body = document.body;
+        
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('landknock-theme');
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            themeIcon.classList.remove('fa-sun');
+            themeIcon.classList.add('fa-moon');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('landknock-theme', 'light');
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('landknock-theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>

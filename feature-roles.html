@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role-Based Access - Landknock</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(99, 102, 241, 0.2);
+            color: white;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .feature-icon-large {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.1));
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            margin: 0 auto 2rem;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(59, 130, 246, 0.2); }
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #3b82f6, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+        
+        .roles-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .role-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+        
+        .role-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .role-card.admin {
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+        
+        .role-card.admin:hover {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.5);
+        }
+        
+        .role-card.merchant {
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+        
+        .role-card.merchant:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+        
+        .role-card.rider {
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+        
+        .role-card.rider:hover {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.5);
+        }
+        
+        .role-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .role-card.admin .role-icon {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.1));
+            color: #ef4444;
+        }
+        
+        .role-card.merchant .role-icon {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.1));
+            color: #3b82f6;
+        }
+        
+        .role-card.rider .role-icon {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
+            color: #10b981;
+        }
+        
+        .role-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .role-card p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .role-features {
+            list-style: none;
+            text-align: left;
+        }
+        
+        .role-features li {
+            padding: 0.5rem 0;
+            color: rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .role-features li i {
+            font-size: 0.8rem;
+        }
+        
+        .admin .role-features li i { color: #ef4444; }
+        .merchant .role-features li i { color: #3b82f6; }
+        .rider .role-features li i { color: #10b981; }
+        
+        .cta {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .cta a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .cta a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .roles-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="home.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <span style="font-size: 1.5rem; font-weight: 700;">Landknock</span>
+            </a>
+            <a href="home.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Home
+            </a>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="feature-icon-large">
+            <i class="fa-solid fa-users-gear" style="color: #3b82f6;"></i>
+        </div>
+        <h1>Role-Based Access</h1>
+        <p>Secure, tailored interfaces designed specifically for each user type. Admins get full control, merchants manage orders effortlessly, and riders deliver with precision.</p>
+    </section>
+    
+    <div class="roles-section">
+        <div class="roles-grid">
+            <div class="role-card admin">
+                <div class="role-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h3>Administrator</h3>
+                <p>Full system control with advanced management capabilities</p>
+                <ul class="role-features">
+                    <li><i class="fa-solid fa-check"></i> User Management</li>
+                    <li><i class="fa-solid fa-check"></i> Order Monitoring</li>
+                    <li><i class="fa-solid fa-check"></i> Analytics Dashboard</li>
+                    <li><i class="fa-solid fa-check"></i> System Settings</li>
+                    <li><i class="fa-solid fa-check"></i> Financial Reports</li>
+                </ul>
+            </div>
+            
+            <div class="role-card merchant">
+                <div class="role-icon">
+                    <i class="fa-solid fa-shop"></i>
+                </div>
+                <h3>Merchant</h3>
+                <p>Streamlined order creation and management portal</p>
+                <ul class="role-features">
+                    <li><i class="fa-solid fa-check"></i> Create Orders</li>
+                    <li><i class="fa-solid fa-check"></i> Track Deliveries</li>
+                    <li><i class="fa-solid fa-check"></i> View Earnings</li>
+                    <li><i class="fa-solid fa-check"></i> Customer Management</li>
+                    <li><i class="fa-solid fa-check"></i> Order History</li>
+                </ul>
+            </div>
+            
+            <div class="role-card rider">
+                <div class="role-icon">
+                    <i class="fa-solid fa-motorcycle"></i>
+                </div>
+                <h3>Rider</h3>
+                <p>Mobile-optimized app for delivery partners</p>
+                <ul class="role-features">
+                    <li><i class="fa-solid fa-check"></i> Accept Deliveries</li>
+                    <li><i class="fa-solid fa-check"></i> Navigation</li>
+                    <li><i class="fa-solid fa-check"></i> Update Status</li>
+                    <li><i class="fa-solid fa-check"></i> Track Earnings</li>
+                    <li><i class="fa-solid fa-check"></i> COD Collection</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="cta">
+        <a href="home.html">
+            <i class="fa-solid fa-arrow-left"></i>
+            Explore More Features
+        </a>
+    </div>
+</body>
+</html>

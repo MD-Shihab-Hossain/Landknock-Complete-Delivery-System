@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landknock - Welcome</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: #0a0a0a;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        /* Particle Background */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        /* Logo Animation */
+        .logo-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        
+        .logo-ring {
+            width: 200px;
+            height: 200px;
+            border: 4px solid transparent;
+            border-top: 4px solid #10b981;
+            border-right: 4px solid #3b82f6;
+            border-bottom: 4px solid #8b5cf6;
+            border-left: 4px solid #f59e0b;
+            border-radius: 50%;
+            animation: spin 3s linear infinite;
+            position: relative;
+        }
+        
+        .logo-ring::before {
+            content: '';
+            position: absolute;
+            inset: 15px;
+            border: 3px solid transparent;
+            border-top: 3px solid #10b981;
+            border-right: 3px solid #3b82f6;
+            border-bottom: 3px solid #8b5cf6;
+            border-left: 3px solid #f59e0b;
+            border-radius: 50%;
+            animation: spin-reverse 2s linear infinite;
+        }
+        
+        .logo-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 60px;
+            color: white;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes spin-reverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+        }
+        
+        /* Text Reveal Animation */
+        .brand-name {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-top: 2rem;
+            background: linear-gradient(135deg, #10b981, #3b82f6, #8b5cf6, #f59e0b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 5s ease infinite, fade-up 1s ease-out 0.5s both;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #888;
+            margin-top: 1rem;
+            opacity: 0;
+            animation: fade-up 1s ease-out 1s both;
+        }
+        
+        /* Loading Bar */
+        .loading-container {
+            margin-top: 3rem;
+            width: 300px;
+            opacity: 0;
+            animation: fade-up 1s ease-out 1.5s both;
+        }
+        
+        .loading-bar {
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #10b981, #3b82f6);
+            border-radius: 2px;
+            animation: load-progress 3s ease-out 2s forwards;
+        }
+        
+        @keyframes load-progress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        
+        .loading-text {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* Enter Button */
+        .enter-btn {
+            margin-top: 2rem;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.8);
+            animation: fade-scale 0.5s ease-out 5s forwards;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+        
+        @keyframes fade-scale {
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .enter-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5);
+        }
+        
+        .enter-btn i {
+            margin-left: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .enter-btn:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Floating Elements */
+        .float-element {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(255,255,255,0.1);
+            animation: float-random 15s ease-in-out infinite;
+        }
+        
+        @keyframes float-random {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, -50px) rotate(90deg); }
+            50% { transform: translate(0, -100px) rotate(180deg); }
+            75% { transform: translate(-50px, -50px) rotate(270deg); }
+        }
+        
+        /* Skip Animation */
+        .skip-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: #666;
+            text-decoration: none;
+            font-size: 0.9rem;
+            z-index: 100;
+            transition: color 0.3s ease;
+        }
+        
+        .skip-link:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Canvas -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Floating Elements -->
+    <i class="fa-solid fa-truck float-element" style="top: 10%; left: 10%; animation-delay: 0s;"></i>
+    <i class="fa-solid fa-box float-element" style="top: 20%; right: 15%; animation-delay: 2s;"></i>
+    <i class="fa-solid fa-motorcycle float-element" style="bottom: 30%; left: 20%; animation-delay: 4s;"></i>
+    <i class="fa-solid fa-shop float-element" style="bottom: 20%; right: 10%; animation-delay: 6s;"></i>
+    <i class="fa-solid fa-location-dot float-element" style="top: 60%; left: 5%; animation-delay: 8s;"></i>
+    <i class="fa-solid fa-map float-element" style="top: 40%; right: 5%; animation-delay: 10s;"></i>
+    
+    <!-- Logo Container -->
+    <div class="logo-container">
+        <div class="logo-ring">
+            <i class="fa-solid fa-truck-fast logo-icon"></i>
+        </div>
+        
+        <h1 class="brand-name">LANDKNOCK</h1>
+        <p class="tagline">Complete Delivery Management System</p>
+        
+        <div class="loading-container">
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p class="loading-text">Initializing system...</p>
+        </div>
+        
+        <button class="enter-btn" onclick="enterSystem()">
+            Enter System <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+    
+    <a href="home.html" class="skip-link">Skip Animation →</a>
+    
+    <script>
+        // Particle System
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const particles = [];
+        const particleCount = 100;
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 2;
+                this.vy = (Math.random() - 0.5) * 2;
+                this.radius = Math.random() * 3 + 1;
+                this.color = ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b'][Math.floor(Math.random() * 4)];
+            }
+            
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+        
+        function init() {
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+        
+        function animate() {
+            ctx.fillStyle = 'rgba(10, 10, 10, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            
+            // Draw connections
+            particles.forEach((a, i) => {
+                particles.slice(i + 1).forEach(b => {
+                    const dx = a.x - b.x;
+                    const dy = a.y - b.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 100) {
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                        ctx.strokeStyle = `rgba(100, 100, 100, ${1 - distance / 100})`;
+                        ctx.stroke();
+                    }
+                });
+            });
+            
+            requestAnimationFrame(animate);
+        }
+        
+        init();
+        animate();
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // Enter System
+        function enterSystem() {
+            document.body.style.transition = 'opacity 0.5s ease';
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 500);
+        }
+        
+        // Auto redirect after animation
+        setTimeout(() => {
+            const btn = document.querySelector('.enter-btn');
+            btn.style.animation = 'pulse 1s ease-in-out infinite';
+        }, 5000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Landknock Delivery System</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        /* Background Animation */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: #10b981;
+            top: -200px;
+            right: -100px;
+        }
+        
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            background: #3b82f6;
+            bottom: -150px;
+            left: -100px;
+            animation-delay: 5s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -30px); }
+        }
+        
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        /* Logo Section */
+        .logo-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+        
+        .logo-section h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+        
+        .logo-section p {
+            color: rgba(255,255,255,0.6);
+            margin-top: 0.5rem;
+        }
+        
+        /* Form Card */
+        .form-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: rgba(255,255,255,0.05);
+            padding: 0.5rem;
+            border-radius: 12px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            background: transparent;
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            color: white;
+        }
+        
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #10b981;
+            background: rgba(255,255,255,0.08);
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        
+        /* Select Input */
+        select.form-input {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.5rem;
+        }
+        
+        select.form-input option {
+            background: #1e293b;
+            color: white;
+        }
+        
+        /* Button */
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Links */
+        .form-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .form-link {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .form-link:hover {
+            color: #10b981;
+        }
+        
+        /* Back Link */
+        .back-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: white;
+        }
+        
+        /* Alert Messages */
+        .alert {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .alert.show {
+            display: flex;
+        }
+        
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10b981;
+        }
+        
+        /* Demo Notice */
+        .demo-notice {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .demo-notice h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            color: #fbbf24;
+        }
+        
+        .demo-notice p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .demo-accounts {
+            margin-top: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .demo-account {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 0.75rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .demo-account:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .demo-role {
+            font-weight: 600;
+        }
+        
+        .demo-role.admin { color: #ef4444; }
+        .demo-role.merchant { color: #3b82f6; }
+        .demo-role.rider { color: #10b981; }
+        
+        /* Responsive */
+        @media (max-width: 480px) {
+            .form-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+    
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo-section">
+            <div class="logo">
+                <i class="fa-solid fa-truck-fast"></i>
+            </div>
+            <h1>Welcome to Landknock</h1>
+            <p>Sign in to access your account</p>
+        </div>
+        
+        <!-- Form Card -->
+        <div class="form-card">
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" id="loginTab" onclick="switchTab('login')">Login</button>
+                <button class="tab" id="registerTab" onclick="switchTab('register')">Register</button>
+            </div>
+            
+            <!-- Alert -->
+            <div class="alert alert-error" id="errorAlert">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="errorMessage">Invalid credentials</span>
+            </div>
+            
+            <div class="alert alert-success" id="successAlert">
+                <i class="fa-solid fa-check-circle"></i>
+                <span id="successMessage">Registration successful!</span>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Email or Phone</label>
+                    <input type="text" class="form-input" id="loginEmail" placeholder="Enter your email or phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                
+                <button type="submit" class="btn">
+                    <i class="fa-solid fa-sign-in-alt"></i>
+                    Sign In
+                </button>
+                
+                <div class="form-links">
+                    <a href="#" class="form-link" onclick="showForgotPassword()">Forgot password?</a>
+                    <a href="home.html" class="form-link">Back to home</a>
+                </div>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="registerForm" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="regName" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="regEmail" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" id="regPhone" placeholder="Enter your phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Select Role</label>
+                    <select class="form-input" id="regRole" required>
+                        <option value="">Choose your role</option>
+                        <option value="merchant">Merchant - I want to send deliveries</option>
+                        <option value="rider">Rider - I want to deliver orders</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="regPassword" placeholder="Create a password" required>
+                </div>
+                
+                <button type="submit" class="btn">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Create Account
+                </button>
+                
+                <div class="form-links" style="justify-content: center;">
+                    <a href="home.html" class="form-link">Back to home</a>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Demo Accounts -->
+        <div class="demo-notice">
+            <h4><i class="fa-solid fa-info-circle mr-2"></i>Demo Accounts Available</h4>
+            <p>Click any account below to auto-fill and login</p>
+            <div class="demo-accounts">
+                <div class="demo-account" onclick="fillDemoAccount('admin@landknock.com', 'admin123', 'admin')">
+                    <span class="demo-role admin">Admin</span>
+                    <span>admin@landknock.com / admin123</span>
+                </div>
+                <div class="demo-account" onclick="fillDemoAccount('merchant@landknock.com', 'merchant123', 'merchant')">
+                    <span class="demo-role merchant">Merchant</span>
+                    <span>merchant@landknock.com / merchant123</span>
+                </div>
+                <div class="demo-account" onclick="fillDemoAccount('rider@landknock.com', 'rider123', 'rider')">
+                    <span class="demo-role rider">Rider</span>
+                    <span>rider@landknock.com / rider123</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="shared/db.js"></script>
+    <script>
+        // Check if register param is present
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('register') === 'true') {
+            switchTab('register');
+        }
+        
+        // Tab Switching
+        function switchTab(tab) {
+            const loginTab = document.getElementById('loginTab');
+            const registerTab = document.getElementById('registerTab');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            
+            if (tab === 'login') {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+            } else {
+                loginTab.classList.remove('active');
+                registerTab.classList.add('active');
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+            }
+            
+            // Hide alerts
+            hideAlerts();
+        }
+        
+        function hideAlerts() {
+            document.getElementById('errorAlert').classList.remove('show');
+            document.getElementById('successAlert').classList.remove('show');
+        }
+        
+        function showError(message) {
+            document.getElementById('errorMessage').textContent = message;
+            document.getElementById('errorAlert').classList.add('show');
+            document.getElementById('successAlert').classList.remove('show');
+        }
+        
+        function showSuccess(message) {
+            document.getElementById('successMessage').textContent = message;
+            document.getElementById('successAlert').classList.add('show');
+            document.getElementById('errorAlert').classList.remove('show');
+        }
+        
+        // Demo Account Auto-fill
+        function fillDemoAccount(email, password, role) {
+            switchTab('login');
+            document.getElementById('loginEmail').value = email;
+            document.getElementById('loginPassword').value = password;
+            hideAlerts();
+        }
+        
+        // Login Form
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Demo validation
+            let role = '';
+            if (email === 'admin@landknock.com' && password === 'admin123') {
+                role = 'admin';
+            } else if (email === 'merchant@landknock.com' && password === 'merchant123') {
+                role = 'merchant';
+            } else if (email === 'rider@landknock.com' && password === 'rider123') {
+                role = 'rider';
+            } else {
+                // Check if user exists in database
+                const users = LandknockDB.getUsers();
+                const user = users.find(u => u.email === email && u.password === password);
+                if (user) {
+                    role = user.role;
+                } else {
+                    showError('Invalid email or password');
+                    return;
+                }
+            }
+            
+            // Store logged in user
+            localStorage.setItem('landknock_current_user', JSON.stringify({
+                email: email,
+                role: role,
+                loginTime: new Date().toISOString()
+            }));
+            
+            // Redirect based on role
+            showSuccess('Login successful! Redirecting...');
+            
+            setTimeout(() => {
+                switch(role) {
+                    case 'admin':
+                        window.location.href = 'admin/index.html';
+                        break;
+                    case 'merchant':
+                        window.location.href = 'merchant/index.html';
+                        break;
+                    case 'rider':
+                        window.location.href = 'rider/index.html';
+                        break;
+                    default:
+                        showError('Unknown role');
+                }
+            }, 1000);
+        });
+        
+        // Register Form
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const role = document.getElementById('regRole').value;
+            const password = document.getElementById('regPassword').value;
+            
+            if (!role) {
+                showError('Please select a role');
+                return;
+            }
+            
+            // Check if email already exists
+            const users = LandknockDB.getUsers();
+            if (users.some(u => u.email === email)) {
+                showError('Email already registered');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: 'user_' + Date.now(),
+                name: name,
+                email: email,
+                phone: phone,
+                role: role,
+                password: password,
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            LandknockDB.saveUsers(users);
+            
+            showSuccess('Account created successfully! Please login.');
+            
+            setTimeout(() => {
+                switchTab('login');
+                document.getElementById('loginEmail').value = email;
+            }, 1500);
+        });
+        
+        function showForgotPassword() {
+            alert('Password reset feature coming soon!\\n\\nFor demo, use the demo accounts below.');
+        }
+    </script>
+</body>
+</html>

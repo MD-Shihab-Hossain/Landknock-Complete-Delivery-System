@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Landknock Delivery System</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+    <style>
+        /* CSS Variables for Theme */
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --header-bg: linear-gradient(135deg, #6366f1, #8b5cf6);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255,255,255,0.7);
+            --card-bg: rgba(255,255,255,0.05);
+            --card-border: rgba(255,255,255,0.1);
+            --accent-color: #8b5cf6;
+        }
+        
+        body.light-mode {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --header-bg: linear-gradient(135deg, #6366f1, #8b5cf6);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --card-bg: rgba(255,255,255,0.9);
+            --card-border: rgba(99, 102, 241, 0.2);
+        }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+        
+        .animate-slide-in {
+            animation: slideIn 0.4s ease forwards;
+        }
+        
+        .stat-card {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.2);
+            border-color: var(--accent-color);
+        }
+        
+        .stat-card:hover .stat-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .stat-icon {
+            transition: all 0.3s ease;
+        }
+        
+        /* Table row animations */
+        .table-row-animate {
+            transition: all 0.2s ease;
+        }
+        
+        .table-row-animate:hover {
+            background: rgba(239, 68, 68, 0.05);
+            transform: scale(1.01);
+        }
+        
+        /* Button animations */
+        .btn-animate {
+            transition: all 0.2s ease;
+        }
+        
+        .btn-animate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-animate:active {
+            transform: translateY(0);
+        }
+        
+        /* Status badge pulse */
+        .status-pending { animation: pulse 2s infinite; }
+        
+        /* Modal animation */
+        .modal-animate {
+            animation: fadeInUp 0.3s ease;
+        }
+        
+        /* Counter animation */
+        .counter-animate {
+            transition: all 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+        <i class="fa-solid fa-sun" id="themeIcon"></i>
+    </button>
+    
+    <!-- Admin Header -->
+    <header class="text-white shadow-lg" style="background: var(--header-bg);">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <a href="../home.html" class="text-white hover:text-red-200" title="Back to Home">
+                        <i class="fa-solid fa-home text-xl"></i>
+                    </a>
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-user-shield text-purple-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">Administrator</h1>
+                        <p class="text-sm opacity-90">System Control Panel</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="hidden md:flex items-center gap-3 bg-white/20 px-4 py-2 rounded-full">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="admin-name">System Admin</span>
+                    </div>
+                    <button onclick="logout()" class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg text-sm transition">
+                        <i class="fa-solid fa-sign-out-alt mr-1"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Stats Dashboard -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white rounded-xl p-6 shadow-md stat-card animate-fade-in" style="animation-delay: 0.1s;">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Total Orders</p>
+                        <p class="text-3xl font-bold text-gray-800 counter-animate" id="stat-total">0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center stat-icon">
+                        <i class="fa-solid fa-box text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-6 shadow-md stat-card animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Pending</p>
+                        <p class="text-3xl font-bold text-yellow-600 counter-animate" id="stat-pending">0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center stat-icon">
+                        <i class="fa-solid fa-clock text-yellow-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-6 shadow-md stat-card animate-fade-in" style="animation-delay: 0.3s;">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">In Transit</p>
+                        <p class="text-3xl font-bold text-orange-600 counter-animate" id="stat-transit">0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center stat-icon">
+                        <i class="fa-solid fa-truck text-orange-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-6 shadow-md stat-card animate-fade-in" style="animation-delay: 0.4s;">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Delivered</p>
+                        <p class="text-3xl font-bold text-green-600 counter-animate" id="stat-delivered">0</p>
+                    </div>
+                    <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-check-circle text-green-600"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Stats -->
+        <div class="grid md:grid-cols-3 gap-4 mb-8">
+            <div class="bg-gradient-to-r from-violet-600 to-purple-700 rounded-xl p-6 text-white">
+                <p class="text-sm opacity-90">Total Revenue (COD)</p>
+                <p class="text-3xl font-bold" id="stat-revenue">৳0</p>
+                <p class="text-xs mt-2 opacity-80">From delivered orders</p>
+            </div>
+            <div class="bg-gradient-to-r from-indigo-600 to-violet-700 rounded-xl p-6 text-white">
+                <p class="text-sm opacity-90">Unassigned Orders</p>
+                <p class="text-3xl font-bold" id="stat-unassigned">0</p>
+                <p class="text-xs mt-2 opacity-80">Need rider assignment</p>
+            </div>
+            <div class="bg-gradient-to-r from-purple-600 to-fuchsia-700 rounded-xl p-6 text-white">
+                <p class="text-sm opacity-90">Today's Delivered</p>
+                <p class="text-3xl font-bold" id="stat-today">0</p>
+                <p class="text-xs mt-2 opacity-80">Completed today</p>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Orders Management -->
+            <div class="lg:col-span-2">
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-2xl shadow-md p-6 text-gray-900 dark:text-gray-100">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <h2 class="text-xl font-bold flex items-center gap-2 text-gray-900 dark:text-gray-100">
+                            <i class="fa-solid fa-list text-purple-600 dark:text-purple-400"></i>
+                            All Orders
+                        </h2>
+                        <div class="flex gap-2">
+                            <input type="text" id="search-input" placeholder="Search orders..."
+                                class="px-4 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-purple-500 outline-none bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 border-gray-300 dark:border-gray-600">
+                            <select id="status-filter" class="px-4 py-2 border rounded-lg text-sm outline-none bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 border-gray-300 dark:border-gray-600">
+                                <option value="all">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="picked">Picked Up</option>
+                                <option value="transit">In Transit</option>
+                                <option value="delivered">Delivered</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Orders Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 dark:bg-gray-700">
+                                <tr>
+                                    <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600 dark:text-gray-300">Order ID</th>
+                                    <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600 dark:text-gray-300">Merchant</th>
+                                    <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600 dark:text-gray-300">Customer</th>
+                                    <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600 dark:text-gray-300">COD</th>
+                                    <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600 dark:text-gray-300">Status</th>
+                                    <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600 dark:text-gray-300">Rider</th>
+                                    <th class="text-left py-3 px-4 text-sm font-semibold text-gray-600 dark:text-gray-300">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table-body">
+                                <!-- Orders inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="empty-state" class="hidden text-center py-12">
+                        <i class="fa-solid fa-box-open text-4xl text-gray-300 dark:text-gray-600 mb-4"></i>
+                        <p class="text-gray-500 dark:text-gray-400">No orders found</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="lg:col-span-1 space-y-6">
+                <!-- Unassigned Orders -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-2xl shadow-md p-6 text-gray-900 dark:text-gray-100">
+                    <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-exclamation-triangle text-yellow-500"></i>
+                        Unassigned Orders
+                    </h3>
+                    <div id="unassigned-list" class="space-y-3 max-h-64 overflow-y-auto">
+                        <!-- Unassigned orders here -->
+                    </div>
+                </div>
+
+                <!-- Available Riders -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-2xl shadow-md p-6 text-gray-900 dark:text-gray-100">
+                    <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-motorcycle text-green-600"></i>
+                        Available Riders
+                    </h3>
+                    <div id="riders-list" class="space-y-3">
+                        <!-- Riders list here -->
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-2xl shadow-md p-6 text-gray-900 dark:text-gray-100">
+                    <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-blue-600"></i>
+                        Recent Activity
+                    </h3>
+                    <div id="activity-log" class="space-y-3 max-h-64 overflow-y-auto">
+                        <!-- Activity items here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Assign Rider Modal -->
+    <div id="assign-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6">
+            <h3 class="text-xl font-bold mb-4">Assign Rider</h3>
+            <p class="text-gray-600 mb-4">Select a rider for order <span id="assign-order-id" class="font-semibold"></span></p>
+            <div id="assign-rider-list" class="space-y-2 mb-6">
+                <!-- Rider options -->
+            </div>
+            <div class="flex gap-3">
+                <button onclick="closeAssignModal()" class="flex-1 px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="details-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b flex justify-between items-center">
+                <h3 class="text-xl font-bold">Order Details</h3>
+                <button onclick="closeDetailsModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fa-solid fa-xmark text-2xl"></i>
+                </button>
+            </div>
+            <div id="details-content" class="p-6">
+                <!-- Details content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../shared/db.js"></script>
+    <script>
+        let currentAssignOrderId = null;
+
+        // Check authentication
+        function checkAuth() {
+            const currentUser = JSON.parse(localStorage.getItem('landknock_current_user'));
+            if (!currentUser || currentUser.role !== 'admin') {
+                window.location.href = '../login.html';
+                return false;
+            }
+            // Update admin name display
+            document.getElementById('admin-name').textContent = currentUser.email || 'System Admin';
+            return true;
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('landknock_current_user');
+            window.location.href = '../home.html';
+        }
+        
+        function init() {
+            // Check auth first
+            if (!checkAuth()) return;
+            
+            // Set admin user
+            const admin = LandknockDB.getUserByEmail('admin@landknock.com');
+            if (admin) {
+                LandknockDB.setCurrentUser(admin);
+                document.getElementById('admin-name').textContent = admin.name;
+            }
+
+            loadStats();
+            loadOrders();
+            loadUnassigned();
+            loadRiders();
+            loadActivity();
+            setupEventListeners();
+        }
+
+        function loadStats() {
+            const stats = LandknockDB.getStats();
+            document.getElementById('stat-total').textContent = stats.total;
+            document.getElementById('stat-pending').textContent = stats.pending;
+            document.getElementById('stat-transit').textContent = stats.transit;
+            document.getElementById('stat-delivered').textContent = stats.delivered;
+            document.getElementById('stat-revenue').textContent = LandknockDB.formatCurrency(stats.totalRevenue);
+            document.getElementById('stat-unassigned').textContent = stats.unassigned;
+            document.getElementById('stat-today').textContent = stats.todayDelivered;
+        }
+
+        function loadOrders() {
+            const search = document.getElementById('search-input').value.toLowerCase();
+            const statusFilter = document.getElementById('status-filter').value;
+            
+            let orders = LandknockDB.getOrders();
+            
+            // Apply filters
+            if (statusFilter !== 'all') {
+                orders = orders.filter(o => o.status === statusFilter);
+            }
+            if (search) {
+                orders = orders.filter(o => 
+                    o.id.toLowerCase().includes(search) ||
+                    o.customer.name.toLowerCase().includes(search) ||
+                    o.customer.phone.includes(search)
+                );
+            }
+
+            const tbody = document.getElementById('orders-table-body');
+            const emptyState = document.getElementById('empty-state');
+
+            if (orders.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            tbody.innerHTML = orders.map(order => {
+                const merchant = LandknockDB.getUserById(order.merchantId);
+                const rider = order.riderId ? LandknockDB.getUserById(order.riderId) : null;
+                const statusColors = {
+                    pending: 'bg-yellow-100 text-yellow-800',
+                    picked: 'bg-blue-100 text-blue-800',
+                    transit: 'bg-orange-100 text-orange-800',
+                    delivered: 'bg-green-100 text-green-800'
+                };
+                
+                return `
+                    <tr class="border-b hover:bg-gray-50 dark:hover:bg-gray-700">
+                        <td class="py-3 px-4">
+                            <span class="font-semibold text-red-600">${order.id}</span>
+                        </td>
+                        <td class="py-3 px-4 text-sm">${merchant?.name || 'Unknown'}</td>
+                        <td class="py-3 px-4">
+                            <p class="font-medium text-sm">${order.customer.name}</p>
+                            <p class="text-xs text-gray-500">${order.customer.phone}</p>
+                        </td>
+                        <td class="py-3 px-4 font-semibold">${LandknockDB.formatCurrency(order.codAmount)}</td>
+                        <td class="py-3 px-4">
+                            <select onchange="updateOrderStatus('${order.id}', this.value)" 
+                                class="text-xs border rounded-lg px-2 py-1 ${statusColors[order.status]}">
+                                <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>⏳ Pending</option>
+                                <option value="picked" ${order.status === 'picked' ? 'selected' : ''}>📦 Picked</option>
+                                <option value="transit" ${order.status === 'transit' ? 'selected' : ''}>🚚 Transit</option>
+                                <option value="delivered" ${order.status === 'delivered' ? 'selected' : ''}>✅ Delivered</option>
+                            </select>
+                        </td>
+                        <td class="py-3 px-4 text-sm">
+                            ${rider ? `<span class="text-green-600"><i class="fa-solid fa-motorcycle mr-1"></i>${rider.name}</span>` : 
+                              `<button onclick="openAssignModal('${order.id}')" class="text-red-600 hover:underline text-xs">Assign Rider</button>`}
+                        </td>
+                        <td class="py-3 px-4">
+                            <button onclick="viewDetails('${order.id}')" class="text-blue-600 hover:bg-blue-50 px-2 py-1 rounded">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function loadUnassigned() {
+            const unassigned = LandknockDB.getUnassignedOrders();
+            const container = document.getElementById('unassigned-list');
+            
+            if (unassigned.length === 0) {
+                container.innerHTML = '<p class="text-sm text-gray-500 text-center py-4">No unassigned orders</p>';
+                return;
+            }
+
+            container.innerHTML = unassigned.map(order => `
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-semibold text-sm">${order.id}</p>
+                            <p class="text-xs text-gray-600">${order.customer.name}</p>
+                            <p class="text-xs font-semibold">${LandknockDB.formatCurrency(order.codAmount)}</p>
+                        </div>
+                        <button onclick="openAssignModal('${order.id}')" 
+                            class="text-xs bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700">
+                            Assign
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadRiders() {
+            const riders = LandknockDB.getUsers().filter(u => u.role === 'rider');
+            const container = document.getElementById('riders-list');
+            
+            if (riders.length === 0) {
+                container.innerHTML = '<p class="text-sm text-gray-500">No riders available</p>';
+                return;
+            }
+
+            container.innerHTML = riders.map(rider => {
+                const assignedOrders = LandknockDB.getOrdersByRider(rider.id).filter(o => o.status !== 'delivered').length;
+                return `
+                    <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-motorcycle text-green-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-medium text-sm">${rider.name}</p>
+                            <p class="text-xs text-gray-500">${rider.phone}</p>
+                        </div>
+                        <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">
+                            ${assignedOrders} active
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function loadActivity() {
+            const activities = LandknockDB.getActivity().slice(0, 10);
+            const container = document.getElementById('activity-log');
+            
+            if (activities.length === 0) {
+                container.innerHTML = '<p class="text-sm text-gray-500">No recent activity</p>';
+                return;
+            }
+
+            container.innerHTML = activities.map(activity => `
+                <div class="text-sm border-l-2 border-blue-300 pl-3 py-1">
+                    <p class="text-gray-700">${activity.message}</p>
+                    <p class="text-xs text-gray-400">${LandknockDB.formatTime(activity.timestamp)}</p>
+                </div>
+            `).join('');
+        }
+
+        function updateOrderStatus(orderId, newStatus) {
+            LandknockDB.updateOrder(orderId, { status: newStatus });
+            loadStats();
+            loadOrders();
+            loadActivity();
+        }
+
+        function openAssignModal(orderId) {
+            currentAssignOrderId = orderId;
+            document.getElementById('assign-order-id').textContent = orderId;
+            
+            const riders = LandknockDB.getUsers().filter(u => u.role === 'rider');
+            const list = document.getElementById('assign-rider-list');
+            
+            list.innerHTML = riders.map(rider => `
+                <button onclick="assignRider(${rider.id})" 
+                    class="w-full text-left p-3 border rounded-lg hover:bg-green-50 hover:border-green-300 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-motorcycle text-green-600"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium">${rider.name}</p>
+                        <p class="text-sm text-gray-500">${rider.phone}</p>
+                    </div>
+                </button>
+            `).join('');
+            
+            document.getElementById('assign-modal').classList.remove('hidden');
+            document.getElementById('assign-modal').classList.add('flex');
+        }
+
+        function assignRider(riderId) {
+            if (currentAssignOrderId) {
+                LandknockDB.updateOrder(currentAssignOrderId, { riderId: riderId });
+                closeAssignModal();
+                loadOrders();
+                loadUnassigned();
+                loadRiders();
+                loadStats();
+            }
+        }
+
+        function closeAssignModal() {
+            document.getElementById('assign-modal').classList.add('hidden');
+            document.getElementById('assign-modal').classList.remove('flex');
+            currentAssignOrderId = null;
+        }
+
+        function viewDetails(orderId) {
+            const order = LandknockDB.getOrderById(orderId);
+            if (!order) return;
+
+            const merchant = LandknockDB.getUserById(order.merchantId);
+            const rider = order.riderId ? LandknockDB.getUserById(order.riderId) : null;
+
+            document.getElementById('details-content').innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500 dark:text-gray-400">Order ID</span>
+                        <span class="font-bold text-red-600">${order.id}</span>
+                    </div>
+                    <div class="border-t pt-4">
+                        <h4 class="font-semibold mb-2">Customer</h4>
+                        <p><strong>Name:</strong> ${order.customer.name}</p>
+                        <p><strong>Phone:</strong> ${order.customer.phone}</p>
+                        <p><strong>Address:</strong> ${order.customer.address}</p>
+                    </div>
+                    <div class="border-t pt-4">
+                        <h4 class="font-semibold mb-2">Product</h4>
+                        <p><strong>Name:</strong> ${order.product.name}</p>
+                        <p><strong>Quantity:</strong> ${order.product.qty}</p>
+                        <p><strong>Weight:</strong> ${order.product.weight} kg</p>
+                    </div>
+                    <div class="border-t pt-4">
+                        <h4 class="font-semibold mb-2">Payment</h4>
+                        <p class="text-2xl font-bold text-green-600">${LandknockDB.formatCurrency(order.codAmount)}</p>
+                        <p class="text-sm text-gray-500">Cash on Delivery</p>
+                    </div>
+                    <div class="border-t pt-4">
+                        <h4 class="font-semibold mb-2">Timeline</h4>
+                        <div class="space-y-2">
+                            ${order.timeline.map(t => `
+                                <div class="flex items-center gap-3 text-sm">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    <span class="capitalize">${t.status}</span>
+                                    <span class="text-gray-400">${LandknockDB.formatTime(t.time)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('details-modal').classList.remove('hidden');
+            document.getElementById('details-modal').classList.add('flex');
+        }
+
+        function closeDetailsModal() {
+            document.getElementById('details-modal').classList.add('hidden');
+            document.getElementById('details-modal').classList.remove('flex');
+        }
+
+        function setupEventListeners() {
+            document.getElementById('search-input').addEventListener('input', loadOrders);
+            document.getElementById('status-filter').addEventListener('change', loadOrders);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', init);
+        
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const body = document.body;
+        
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('landknock-theme');
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            themeIcon.classList.remove('fa-sun');
+            themeIcon.classList.add('fa-moon');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('landknock-theme', 'light');
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('landknock-theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>

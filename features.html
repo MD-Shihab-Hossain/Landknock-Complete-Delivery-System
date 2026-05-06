@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - Landknock Delivery System</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #0f172a;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        /* Parallax Background */
+        .parallax-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .parallax-layer {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+        }
+        
+        .parallax-1 {
+            background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%);
+        }
+        
+        .parallax-2 {
+            background: radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.2) 0%, transparent 50%);
+        }
+        
+        .parallax-3 {
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+        }
+        
+        /* Grid Lines */
+        .grid-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+        
+        /* Navigation */
+        .nav-floating {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            padding: 10px 30px;
+            display: flex;
+            gap: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #10b981, #3b82f6);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Sections */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+        
+        /* Hero Section */
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+        }
+        
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-title span {
+            display: block;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 50%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Feature Cards */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .feature-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(16, 185, 129, 0.3);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+        
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-desc {
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* 3D Showcase */
+        .showcase-3d {
+            perspective: 1000px;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .showcase-card {
+            width: 300px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2));
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        
+        .showcase-card:hover {
+            transform: rotateY(10deg) rotateX(5deg);
+        }
+        
+        .showcase-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            transform: translateZ(50px);
+        }
+        
+        /* Stats Counter */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 30px;
+        }
+        
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #10b981, #3b82f6);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 50px;
+        }
+        
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+        
+        .timeline-content {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 300px;
+            position: relative;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #10b981;
+            border-radius: 50%;
+            top: 30px;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -60px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -60px;
+        }
+        
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.5);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-floating {
+                gap: 15px;
+                padding: 10px 20px;
+            }
+            
+            .nav-link {
+                font-size: 0.8rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .timeline-line {
+                left: 20px;
+            }
+            
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+            
+            .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: 10px;
+                right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="parallax-container">
+        <div class="parallax-layer parallax-1" data-speed="0.2"></div>
+        <div class="parallax-layer parallax-2" data-speed="0.4"></div>
+        <div class="parallax-layer parallax-3" data-speed="0.6"></div>
+    </div>
+    <div class="grid-lines"></div>
+    
+    <!-- Navigation -->
+    <nav class="nav-floating">
+        <a href="intro.html" class="nav-link"><i class="fa-solid fa-home"></i></a>
+        <a href="#hero" class="nav-link active">Overview</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#showcase" class="nav-link">Showcase</a>
+        <a href="#stats" class="nav-link">Stats</a>
+        <a href="#workflow" class="nav-link">Workflow</a>
+        <a href="home.html" class="nav-link"><i class="fa-solid fa-home"></i> Home</a>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content reveal">
+            <h1 class="hero-title">
+                <span>Revolutionizing</span>
+                <span class="gradient-text">Delivery Management</span>
+            </h1>
+            <p class="hero-subtitle">
+                A complete ecosystem connecting merchants, administrators, and riders 
+                with real-time synchronization and cutting-edge technology.
+            </p>
+            <div class="flex gap-4 justify-center">
+                <a href="home.html" class="px-8 py-4 bg-gradient-to-r from-emerald-500 to-blue-500 rounded-full font-semibold hover:shadow-lg hover:scale-105 transition">
+                    Launch System <i class="fa-solid fa-rocket ml-2"></i>
+                </a>
+                <a href="#features" class="px-8 py-4 border border-white/30 rounded-full font-semibold hover:bg-white/10 transition">
+                    Explore Features
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section id="features">
+        <div class="max-w-6xl w-full">
+            <h2 class="text-4xl font-bold text-center mb-16 reveal">
+                <span class="gradient-text">Powerful Features</span>
+            </h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">Real-Time Sync</h3>
+                    <p class="feature-desc">Instant data synchronization across all interfaces using localStorage API with event-driven updates.</p>
+                </div>
+                
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <h3 class="feature-title">Role-Based Access</h3>
+                    <p class="feature-desc">Three distinct user roles - Admin, Merchant, and Rider - each with tailored interfaces and permissions.</p>
+                </div>
+                
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">Live Analytics</h3>
+                    <p class="feature-desc">Comprehensive dashboard with real-time statistics, earnings tracking, and performance metrics.</p>
+                </div>
+                
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                    </div>
+                    <h3 class="feature-title">Mobile Optimized</h3>
+                    <p class="feature-desc">Responsive design with mobile-first approach, especially optimized for rider field operations.</p>
+                </div>
+                
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+                    <h3 class="feature-title">Order Tracking</h3>
+                    <p class="feature-desc">Complete order lifecycle tracking from creation to delivery with timeline visualization.</p>
+                </div>
+                
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                    </div>
+                    <h3 class="feature-title">COD Management</h3>
+                    <p class="feature-desc">End-to-end cash on delivery tracking with automated earnings calculation for riders.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 3D Showcase -->
+    <section id="showcase">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-4xl font-bold mb-4">
+                <span class="gradient-text">Three Interfaces</span>
+            </h2>
+            <p class="text-white/60">One unified ecosystem</p>
+        </div>
+        
+        <div class="showcase-3d">
+            <div class="showcase-card reveal">
+                <i class="fa-solid fa-user-shield showcase-icon text-red-400"></i>
+                <h3 class="text-2xl font-bold mb-2">Administrator</h3>
+                <p class="text-white/60 text-center">Full system control with analytics and user management</p>
+            </div>
+            
+            <div class="showcase-card reveal">
+                <i class="fa-solid fa-shop showcase-icon text-blue-400"></i>
+                <h3 class="text-2xl font-bold mb-2">Merchant</h3>
+                <p class="text-white/60 text-center">Create orders and track deliveries in real-time</p>
+            </div>
+            
+            <div class="showcase-card reveal">
+                <i class="fa-solid fa-motorcycle showcase-icon text-green-400"></i>
+                <h3 class="text-2xl font-bold mb-2">Rider</h3>
+                <p class="text-white/60 text-center">Accept orders and manage deliveries on mobile</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section id="stats">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-4xl font-bold mb-4">
+                <span class="gradient-text">By The Numbers</span>
+            </h2>
+            <p class="text-white/60">System capabilities at a glance</p>
+        </div>
+        
+        <div class="stats-container reveal">
+            <div class="stat-item">
+                <div class="stat-number" data-target="3">0</div>
+                <div class="stat-label">User Roles</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="15">0</div>
+                <div class="stat-label">Features</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="4">0</div>
+                <div class="stat-label">Order Status</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="1">0</div>
+                <div class="stat-label">Unified Database</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Workflow Timeline -->
+    <section id="workflow">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-4xl font-bold mb-4">
+                <span class="gradient-text">Order Workflow</span>
+            </h2>
+            <p class="text-white/60">Complete lifecycle from creation to delivery</p>
+        </div>
+        
+        <div class="timeline reveal">
+            <div class="timeline-line"></div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h4 class="font-bold text-emerald-400">Order Created</h4>
+                    <p class="text-sm text-white/60">Merchant creates order with customer details</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h4 class="font-bold text-blue-400">Rider Assigned</h4>
+                    <p class="text-sm text-white/60">Admin assigns available rider to order</p>
+                </div>
+                <div class="timeline-dot" style="background: #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);"></div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h4 class="font-bold text-yellow-400">Picked Up</h4>
+                    <p class="text-sm text-white/60">Rider collects package from merchant</p>
+                </div>
+                <div class="timeline-dot" style="background: #f59e0b; box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);"></div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h4 class="font-bold text-orange-400">In Transit</h4>
+                    <p class="text-sm text-white/60">Package en route to customer</p>
+                </div>
+                <div class="timeline-dot" style="background: #f97316; box-shadow: 0 0 20px rgba(249, 115, 22, 0.5);"></div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h4 class="font-bold text-green-400">Delivered</h4>
+                    <p class="text-sm text-white/60">COD collected, order complete</p>
+                </div>
+                <div class="timeline-dot" style="background: #10b981; box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer CTA -->
+    <section id="cta" style="min-height: 50vh;">
+        <div class="text-center reveal">
+            <h2 class="text-4xl font-bold mb-4">Ready to Get Started?</h2>
+            <p class="text-white/60 mb-8">Experience the future of delivery management</p>
+            <a href="home.html" class="inline-block px-10 py-5 bg-gradient-to-r from-emerald-500 via-blue-500 to-purple-500 rounded-full font-bold text-lg hover:shadow-2xl hover:scale-105 transition">
+                Launch System Now <i class="fa-solid fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+    
+    <!-- Back to Top -->
+    <div class="back-to-top" onclick="scrollToTop()">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+    
+    <script>
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.parallax-layer').forEach(layer => {
+                const speed = layer.getAttribute('data-speed');
+                layer.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+        
+        // Scroll Reveal
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        
+        // Animated Counters
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const duration = 2000;
+                    const increment = target / (duration / 16);
+                    let current = 0;
+                    
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            counter.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            counter.textContent = Math.floor(current);
+                        }
+                    }, 16);
+                    
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        document.querySelectorAll('.stat-number').forEach(counter => counterObserver.observe(counter));
+        
+        // Back to Top Button
+        const backToTop = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Smooth scroll for nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+        
+        // Active nav link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

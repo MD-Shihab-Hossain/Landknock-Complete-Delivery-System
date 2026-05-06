@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - Landknock Delivery System</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0c0e1d 0%, #1a1c3d 50%, #0c0e1d 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        
+        /* Animated Background Pattern */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            animation: bgPulse 10s ease-in-out infinite;
+        }
+        
+        @keyframes bgPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: particleFloat 20s infinite;
+        }
+        
+        @keyframes particleFloat {
+            0%, 100% { 
+                transform: translateY(100vh) rotate(0deg); 
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateY(-100vh) rotate(720deg); 
+                opacity: 0;
+            }
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(12, 14, 29, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6366f1, #10b981);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        /* Main */
+        .main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        /* Search Section */
+        .search-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .search-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #6366f1, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .search-subtitle {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 2rem;
+        }
+        
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            border-color: #6366f1;
+            background: rgba(255,255,255,0.15);
+        }
+        
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.5);
+            font-size: 1.2rem;
+        }
+        
+        /* Quick Links */
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .quick-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .quick-card:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #6366f1;
+            transform: translateY(-3px);
+        }
+        
+        .quick-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(16, 185, 129, 0.3));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        .quick-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .quick-content p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .section-title i {
+            color: #6366f1;
+        }
+        
+        .faq-item {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .faq-question {
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .faq-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6366f1;
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        
+        .faq-answer-inner {
+            padding: 0 1.25rem 1.25rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+        }
+        
+        /* Contact Cards */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(16, 185, 129, 0.1));
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .contact-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-section p {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-options {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-btn:hover {
+            background: rgba(99, 102, 241, 0.3);
+            border-color: #6366f1;
+        }
+        
+        .contact-btn.primary {
+            background: linear-gradient(135deg, #6366f1, #10b981);
+            border: none;
+        }
+        
+        /* Footer */
+        .footer {
+            background: rgba(12, 14, 29, 0.9);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: white;
+        }
+        
+        .copyright {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+        
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            display: none;
+        }
+        
+        .no-results.show {
+            display: block;
+        }
+        
+        .no-results i {
+            font-size: 4rem;
+            color: rgba(255,255,255,0.2);
+            margin-bottom: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .search-title {
+                font-size: 2rem;
+            }
+            
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-pattern"></div>
+    <div class="particles" id="particles"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="home.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <span style="font-weight: 700;">Landknock</span>
+            </a>
+            <a href="home.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Home
+            </a>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Search -->
+        <section class="search-section">
+            <h1 class="search-title">How Can We Help?</h1>
+            <p class="search-subtitle">Search our knowledge base or browse categories below</p>
+            <div class="search-box">
+                <i class="fa-solid fa-search search-icon"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search for answers...">
+            </div>
+            <div class="no-results" id="noResults">
+                <i class="fa-solid fa-search"></i>
+                <p>No results found. Try different keywords.</p>
+            </div>
+        </section>
+        
+        <!-- Quick Links -->
+        <section class="quick-links">
+            <a href="#getting-started" class="quick-card">
+                <div class="quick-icon">
+                    <i class="fa-solid fa-rocket"></i>
+                </div>
+                <div class="quick-content">
+                    <h3>Getting Started</h3>
+                    <p>Learn the basics of using our system</p>
+                </div>
+            </a>
+            <a href="#merchant" class="quick-card">
+                <div class="quick-icon">
+                    <i class="fa-solid fa-shop"></i>
+                </div>
+                <div class="quick-content">
+                    <h3>For Merchants</h3>
+                    <p>Creating and managing orders</p>
+                </div>
+            </a>
+            <a href="#rider" class="quick-card">
+                <div class="quick-icon">
+                    <i class="fa-solid fa-motorcycle"></i>
+                </div>
+                <div class="quick-content">
+                    <h3>For Riders</h3>
+                    <p>Accepting and delivering orders</p>
+                </div>
+            </a>
+            <a href="#admin" class="quick-card">
+                <div class="quick-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div class="quick-content">
+                    <h3>For Admins</h3>
+                    <p>System management guide</p>
+                </div>
+            </a>
+        </section>
+        
+        <!-- Getting Started FAQs -->
+        <section class="faq-section" id="getting-started">
+            <h2 class="section-title">
+                <i class="fa-solid fa-rocket"></i>
+                Getting Started
+            </h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What is Landknock Delivery System?</span>
+                    <div class="faq-icon">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Landknock is a complete delivery management ecosystem that connects merchants, delivery riders, and administrators in one unified platform. It provides real-time order tracking, COD management, and comprehensive analytics.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I access the system?</span>
+                    <div class="faq-icon">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        You can access the system through any modern web browser. Simply navigate to the landing page and select your role (Admin, Merchant, or Rider). No installation is required - it works instantly!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Which browsers are supported?</span>
+                    <div class="faq-icon">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Landknock supports all modern browsers including Chrome, Firefox, Safari, and Edge. For the best experience, we recommend using the latest version of Chrome or Firefox.
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Merchant FAQs -->
+        <section class="faq-section" id="merchant">
+            <h2 class="section-title">
+                <i class="fa-solid fa-shop"></i>
+                For Merchants
+            </h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I create a new order?</span>
+                    <div class="faq-icon">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        As a merchant, go to your dashboard and click "Create New Order." Fill in the customer details, product information, and COD amount. The order will be immediately visible to administrators for rider assignment.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How can I track my orders?</span>
+                    <div class="faq-icon">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        All your orders are displayed in the "My Orders" section. You can see real-time status updates, view the assigned rider, and check the complete timeline of each order from creation to delivery.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I view my earnings?</span>
+                    <div class="faq-icon">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Your earnings dashboard shows total COD collected from delivered orders. The statistics update automatically when orders are marked as delivered by riders.
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Rider FAQs -->
+        <section class="faq-section" id="rider">
+            <h2 class="section-title">
+                <i class="fa-solid fa-motorcycle"></i>
+                For Riders
+            </h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I accept an order?</span>
+                    <div class="faq-icon">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Go to the "Available Orders" section to see unassigned orders. Click "Accept Order" on any order you want to deliver. The order will be added to your active orders list.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I update order status?</span>
+                    <div class="faq-icon">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        In your active orders list, click "Update Status" on any order. You can mark it as Picked Up, In Transit, or Delivered. Status updates are instantly visible to merchants and admins.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How are my earnings calculated?</span>
+                    <div class="faq-icon">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        You earn a 10% commission on the COD amount for each delivered order. Your earnings dashboard shows both active orders and total earnings from completed deliveries.
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Admin FAQs -->
+        <section class="faq-section" id="admin">
+            <h2 class="section-title">
+                <i class="fa-solid fa-user-shield"></i>
+                For Administrators
+            </h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I assign riders to orders?</span>
+                    <div class="faq-icon">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        In the admin dashboard, you'll see unassigned orders highlighted. Click "Assign Rider" and select from available riders. You can also update order statuses and view all system activity.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I view system analytics?</span>
+                    <div class="faq-icon">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        The dashboard displays real-time statistics including total orders, pending deliveries, in-transit orders, completed deliveries, and total revenue. All stats update automatically.
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Still Need Help -->
+        <section class="contact-section">
+            <h2>Still Need Help?</h2>
+            <p>Can't find what you're looking for? Contact our support team.</p>
+            <div class="contact-options">
+                <a href="contact.html" class="contact-btn primary">
+                    <i class="fa-solid fa-envelope"></i>
+                    Contact Support
+                </a>
+                <a href="tel:+8801234567890" class="contact-btn">
+                    <i class="fa-solid fa-phone"></i>
+                    Call Us
+                </a>
+                <a href="#" class="contact-btn">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    WhatsApp
+                </a>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                <a href="terms.html" class="footer-link">Terms of Use</a>
+                <a href="contact.html" class="footer-link">Contact</a>
+                <a href="help.html" class="footer-link">Help Center</a>
+            </div>
+            <p class="copyright">© 2026 Landknock Ltd. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+        
+        // Toggle FAQ
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const wasActive = item.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+            });
+            
+            // Open clicked if wasn't active
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        }
+        
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+        
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const items = document.querySelectorAll('.faq-item');
+            let hasResults = false;
+            
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    item.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            noResults.classList.toggle('show', !hasResults && query.length > 0);
+        });
+        
+        // Smooth scroll for quick links
+        document.querySelectorAll('.quick-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(card.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

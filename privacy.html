@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Landknock Delivery System</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        
+        /* Animated Background */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: #10b981;
+            top: -200px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            background: #3b82f6;
+            bottom: -150px;
+            left: -100px;
+            animation-delay: 5s;
+        }
+        
+        .shape-3 {
+            width: 250px;
+            height: 250px;
+            background: #8b5cf6;
+            top: 50%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        /* Main Content */
+        .main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .last-updated {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* Policy Sections */
+        .policy-section {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .policy-section:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+        
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: #10b981;
+            flex-shrink: 0;
+        }
+        
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+            flex: 1;
+        }
+        
+        .section-toggle {
+            color: rgba(255,255,255,0.5);
+            transition: transform 0.3s ease;
+        }
+        
+        .policy-section.expanded .section-toggle {
+            transform: rotate(180deg);
+        }
+        
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .policy-section.expanded .section-content {
+            max-height: 1000px;
+        }
+        
+        .section-content-inner {
+            padding-top: 1rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+        }
+        
+        .section-content-inner p {
+            margin-bottom: 1rem;
+        }
+        
+        .section-content-inner ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section-content-inner li {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Contact Card */
+        .contact-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .contact-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-card p {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        /* Footer */
+        .footer {
+            background: rgba(15, 23, 42, 0.9);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .footer-link {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: white;
+        }
+        
+        .copyright {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .policy-section {
+                padding: 1.5rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Shapes -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="home.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <span class="logo-text">Landknock</span>
+            </a>
+            <a href="home.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Home
+            </a>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="main">
+        <div class="page-header">
+            <h1 class="page-title">Privacy Policy</h1>
+            <p class="last-updated">Last Updated: May 2026</p>
+        </div>
+        
+        <!-- Introduction -->
+        <div class="policy-section expanded" onclick="toggleSection(this)">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h2 class="section-title">Introduction</h2>
+                <i class="fa-solid fa-chevron-down section-toggle"></i>
+            </div>
+            <div class="section-content">
+                <div class="section-content-inner">
+                    <p>Landknock Ltd. ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our Complete Delivery Management System.</p>
+                    <p>By accessing or using our system, you agree to the terms of this Privacy Policy. If you do not agree with the terms, please do not access the system.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Information We Collect -->
+        <div class="policy-section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+                <h2 class="section-title">Information We Collect</h2>
+                <i class="fa-solid fa-chevron-down section-toggle"></i>
+            </div>
+            <div class="section-content">
+                <div class="section-content-inner">
+                    <p><strong>Personal Information:</strong></p>
+                    <ul>
+                        <li>Name and contact information (phone number, email)</li>
+                        <li>Business information for merchants</li>
+                        <li>Delivery addresses and customer details</li>
+                        <li>Account login credentials</li>
+                    </ul>
+                    <p><strong>Usage Data:</strong></p>
+                    <ul>
+                        <li>Order history and transaction records</li>
+                        <li>System usage patterns and preferences</li>
+                        <li>Device and browser information</li>
+                        <li>IP address and location data</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- How We Use Information -->
+        <div class="policy-section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <h2 class="section-title">How We Use Your Information</h2>
+                <i class="fa-solid fa-chevron-down section-toggle"></i>
+            </div>
+            <div class="section-content">
+                <div class="section-content-inner">
+                    <p>We use the collected information for:</p>
+                    <ul>
+                        <li>Processing and managing delivery orders</li>
+                        <li>Facilitating communication between merchants, riders, and customers</li>
+                        <li>Improving our services and user experience</li>
+                        <li>Sending notifications about order status updates</li>
+                        <li>Analyzing usage patterns to optimize system performance</li>
+                        <li>Preventing fraud and ensuring system security</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Data Storage -->
+        <div class="policy-section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fa-solid fa-server"></i>
+                </div>
+                <h2 class="section-title">Data Storage and Security</h2>
+                <i class="fa-solid fa-chevron-down section-toggle"></i>
+            </div>
+            <div class="section-content">
+                <div class="section-content-inner">
+                    <p>We implement appropriate technical and organizational measures to protect your data:</p>
+                    <ul>
+                        <li>Data is stored locally in your browser using localStorage technology</li>
+                        <li>Role-based access control limits data visibility</li>
+                        <li>No data is transmitted to external servers during demo/testing</li>
+                        <li>Regular security assessments and updates</li>
+                    </ul>
+                    <p><strong>Note:</strong> This is a demonstration system. In production, data would be stored on secure servers with encryption.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Data Sharing -->
+        <div class="policy-section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fa-solid fa-share-nodes"></i>
+                </div>
+                <h2 class="section-title">Data Sharing and Disclosure</h2>
+                <i class="fa-solid fa-chevron-down section-toggle"></i>
+            </div>
+            <div class="section-content">
+                <div class="section-content-inner">
+                    <p>We may share information with:</p>
+                    <ul>
+                        <li><strong>Authorized Users:</strong> Order data is shared between merchants, assigned riders, and administrators as necessary for delivery operations</li>
+                        <li><strong>Service Providers:</strong> Third-party vendors who assist in system operations (payment processors, SMS services)</li>
+                        <li><strong>Legal Requirements:</strong> When required by law or to protect our rights</li>
+                    </ul>
+                    <p>We do not sell your personal information to third parties.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- User Rights -->
+        <div class="policy-section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+                <h2 class="section-title">Your Rights and Choices</h2>
+                <i class="fa-solid fa-chevron-down section-toggle"></i>
+            </div>
+            <div class="section-content">
+                <div class="section-content-inner">
+                    <p>You have the right to:</p>
+                    <ul>
+                        <li>Access your personal information</li>
+                        <li>Correct inaccurate or incomplete data</li>
+                        <li>Request deletion of your data (subject to legal obligations)</li>
+                        <li>Opt-out of marketing communications</li>
+                        <li>Export your data in a portable format</li>
+                    </ul>
+                    <p>To exercise these rights, please contact us using the information below.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contact -->
+        <div class="contact-card">
+            <h3>Questions About Privacy?</h3>
+            <p>If you have any questions or concerns about this Privacy Policy, please contact us.</p>
+            <a href="contact.html" class="contact-btn">
+                <i class="fa-solid fa-envelope"></i>
+                Contact Us
+            </a>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                <a href="terms.html" class="footer-link">Terms of Use</a>
+                <a href="contact.html" class="footer-link">Contact</a>
+                <a href="help.html" class="footer-link">Help Center</a>
+            </div>
+            <p class="copyright">© 2026 Landknock Ltd. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        function toggleSection(section) {
+            // Close all other sections
+            document.querySelectorAll('.policy-section').forEach(s => {
+                if (s !== section) {
+                    s.classList.remove('expanded');
+                }
+            });
+            
+            // Toggle clicked section
+            section.classList.toggle('expanded');
+        }
+        
+        // Expand first section by default
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.policy-section').classList.add('expanded');
+        });
+    </script>
+</body>
+</html>
